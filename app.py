@@ -212,9 +212,23 @@ elif app_mode == "模型训练":
 elif app_mode == "预测":
     st.header("鸢尾花品种预测")
     
-    # 加载数据和模型
-    iris, df = load_data()
-    model, accuracy, _, _, _, feature_names = train_model()
+    # 使用会话状态管理模型，避免重复加载
+    if 'model' not in st.session_state:
+        with st.spinner("正在加载模型..."):
+            # 加载数据和模型
+            iris, df = load_data()
+            model, accuracy, _, _, _, feature_names = train_model()
+            st.session_state.model = model
+            st.session_state.accuracy = accuracy
+            st.session_state.iris = iris
+            st.session_state.df = df
+            st.session_state.feature_names = feature_names
+    else:
+        model = st.session_state.model
+        accuracy = st.session_state.accuracy
+        iris = st.session_state.iris
+        df = st.session_state.df
+        feature_names = st.session_state.feature_names
     
     st.subheader("输入特征参数")
     
